@@ -175,7 +175,7 @@ int main(int argc, char **argv)
         bad.transform = DataRecipe::Transform::LogDifference;
         {
             QFile f(bad.file);
-            f.open(QIODevice::WriteOnly);
+            check(f.open(QIODevice::WriteOnly), "the data file opens");
             f.write("date,x\n2000-01-01,1\n2000-02-01,0\n");
         }
         bool refused = false;
@@ -750,7 +750,7 @@ int main(int argc, char **argv)
                 for (const auto &[name, json] : {std::pair{"once", once}, std::pair{"back", exampleToJson(back)}})
                 {
                     QFile f(QDir::temp().filePath(QStringLiteral("roundtrip-%1.json").arg(QLatin1String(name))));
-                    f.open(QIODevice::WriteOnly | QIODevice::Truncate);
+                    check(f.open(QIODevice::WriteOnly | QIODevice::Truncate), "the round-trip file opens");
                     f.write(QJsonDocument(json).toJson());
                 }
                 std::printf("      round trip of %s: %s (both forms in %s)\n", e.id.toStdString().c_str(),
@@ -768,7 +768,7 @@ int main(int argc, char **argv)
         QDir().mkpath(repro.filePath(QStringLiteral("2020-someone")));
         const auto write = [](const QString &path, const QByteArray &text) {
             QFile f(path);
-            f.open(QIODevice::WriteOnly | QIODevice::Truncate);
+            check(f.open(QIODevice::WriteOnly | QIODevice::Truncate), "the extension file opens");
             f.write(text);
         };
         // A race on data beside the file, with a typo, and a palette.
@@ -840,7 +840,7 @@ int main(int argc, char **argv)
         QFile::copy(templ, asJson);
         const std::vector<ExtensionReport> tr = loadExtensions({asJson});
         QFile readme(t.filePath(QStringLiteral("template/README.md")));
-        readme.open(QIODevice::ReadOnly);
+        check(readme.open(QIODevice::ReadOnly), "the template README opens");
         const QString md = QString::fromUtf8(readme.readAll());
         check(tr.size() == 1 && tr[0].error.isEmpty() && tr[0].warnings.isEmpty() && tr[0].examples.size() == 1 &&
                   tr[0].palettes.size() == 1 && md.contains(QStringLiteral("`inspect`")) &&
@@ -904,7 +904,7 @@ int main(int argc, char **argv)
     if (!pdflatex.isEmpty())
     {
         QFile doc(tmp.filePath(QStringLiteral("doc.tex")));
-        doc.open(QIODevice::WriteOnly);
+        check(doc.open(QIODevice::WriteOnly), "the LaTeX document opens");
         doc.write(QStringLiteral("\\documentclass{article}\\begin{document}%1\n\n%2\\end{document}\n")
                       .arg(text, signText)
                       .toUtf8());

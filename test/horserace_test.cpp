@@ -168,7 +168,7 @@ int main(int argc, char **argv)
 
     // The scores for test/horserace_reference.R.
     QFile out(folder + "/scores.csv");
-    out.open(QIODevice::WriteOnly | QIODevice::Text);
+    check(out.open(QIODevice::WriteOnly | QIODevice::Text), "the scores file opens");
     QTextStream ts(&out);
     ts << "candidate,measure,variable,horizon,origin,value\n";
     for (std::size_t c = 0; c < 2; ++c)

@@ -160,7 +160,7 @@ int main(int argc, char **argv)
     {
         QTemporaryDir dir;
         QFile doc(dir.filePath(QStringLiteral("doc.tex")));
-        doc.open(QIODevice::WriteOnly);
+        check(doc.open(QIODevice::WriteOnly), "the LaTeX document opens");
         doc.write(QStringLiteral("\\documentclass{article}\n\\usepackage{booktabs}\n\\usepackage{xcolor}\n"
                                  "\\begin{document}\n%1\n%2\\end{document}\n")
                       .arg(latex, toLatex(TableContent{QStringLiteral("No row headers"), {}, {QStringLiteral("a")},

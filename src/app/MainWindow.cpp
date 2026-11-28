@@ -839,7 +839,11 @@ void MainWindow::showLicenceAgreement()
 {
     // The studio's own licence, BSD-3-Clause, as it shipped.
     QFile file(QStringLiteral(":/licence/LICENSE"));
-    file.open(QIODevice::ReadOnly | QIODevice::Text);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        qWarning("The licence is missing from the resources.");
+        return;
+    }
     QDialog dialog(this);
     dialog.setWindowTitle(tr("Licence"));
     dialog.resize(680, 620);
