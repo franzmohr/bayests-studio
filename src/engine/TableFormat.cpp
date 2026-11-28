@@ -299,7 +299,7 @@ QString toMarkdown(const TableContent &table)
         {
             fields << escape(table.rowHeaders.value(static_cast<qsizetype>(r)));
         }
-        for (std::size_t c = 0; c < table.cells[r].size(); ++c)
+        for (std::size_t c = 0; c < static_cast<std::size_t>(table.cells[r].size()); ++c)
         {
             QString t = escape(table.cells[r][static_cast<qsizetype>(c)]);
             if (flag(table.bold, r, c) && !t.isEmpty())
@@ -342,7 +342,7 @@ QString toHtml(const TableContent &table)
         {
             out += QStringLiteral("<th>%1</th>").arg(htmlEscape(table.rowHeaders.value(static_cast<qsizetype>(r))));
         }
-        for (std::size_t c = 0; c < table.cells[r].size(); ++c)
+        for (std::size_t c = 0; c < static_cast<std::size_t>(table.cells[r].size()); ++c)
         {
             QString t = htmlEscape(table.cells[r][static_cast<qsizetype>(c)]);
             if (flag(table.bold, r, c))

@@ -135,51 +135,46 @@ std::vector<HorseRaceCandidate> standardCandidates(int lags, bool levels, int vo
         HorseRaceCandidate c{QObject::tr("BVAR, Minnesota prior"),
                              QObject::tr("The workhorse: constant coefficients, a Wishart error precision and "
                                          "the Minnesota prior of Litterman (1986). The usual benchmark."),
-                             base()};
-        c.key = QStringLiteral("minnesota");
+                             base(), QStringLiteral("minnesota")};
         out.push_back(c);
     }
     {
         HorseRaceCandidate c{QObject::tr("BVAR, stochastic volatility"),
                              QObject::tr("Constant coefficients, the error variances drifting as random walks "
                                          "(Clark 2011): wider bands after volatile periods."),
-                             base()};
+                             base(), QStringLiteral("sv")};
         c.spec.errors = Errors::Stochvol;
         c.spec.covar = true;
-        c.key = QStringLiteral("sv");
         out.push_back(c);
     }
     {
         HorseRaceCandidate c{QObject::tr("TVP-VAR, stochastic volatility"),
                              QObject::tr("Coefficients and volatilities both drift (Primiceri 2005); two lags, as "
                                          "the parameters multiply with every one."),
-                             base()};
+                             base(), QStringLiteral("tvp-sv")};
         c.spec.p = std::min(lags, 2);
         c.spec.minnesota = false;
         c.spec.timeVarying = true;
         c.spec.errors = Errors::Stochvol;
         c.spec.covar = true;
-        c.key = QStringLiteral("tvp-sv");
         out.push_back(c);
     }
     {
         HorseRaceCandidate c{QObject::tr("BVAR, variable selection"),
                              QObject::tr("Bayesian variable selection (Korobilis 2013) over the lags: the data "
                                          "decide which coefficients the forecast uses."),
-                             base()};
+                             base(), QStringLiteral("bvs")};
         c.spec.minnesota = false;
         c.spec.coefPrecision = 1.0 / 9.0;
         c.spec.selection = VarBuilderSpec::Selection::Bvs;
-        c.key = QStringLiteral("bvs");
         out.push_back(c);
     }
     {
         HorseRaceCandidate c{QObject::tr("BVAR, one lag"),
                              QObject::tr("A parsimonious VAR(1) under the Minnesota prior: how much do the "
                                          "further lags add?"),
-                             base()};
+                             base(), QStringLiteral("one-lag")};
         c.spec.p = 1;
-        c.key = QStringLiteral("one-lag");
         out.push_back(c);
     }
     if (levels)
@@ -187,11 +182,10 @@ std::vector<HorseRaceCandidate> standardCandidates(int lags, bool levels, int vo
         HorseRaceCandidate c{QObject::tr("VEC, rank one"),
                              QObject::tr("The series in levels with one cointegration relation (Koop, León-"
                                          "González and Strachan 2010): forecasts that keep the long run."),
-                             base()};
+                             base(), QStringLiteral("vec")};
         c.spec.family = VarBuilderSpec::Family::Vec;
         c.spec.rank = 1;
         c.spec.minnesota = false;
-        c.key = QStringLiteral("vec");
         out.push_back(c);
     }
     if (volatilityBreak >= 0)
@@ -202,9 +196,8 @@ std::vector<HorseRaceCandidate> standardCandidates(int lags, bool levels, int vo
                                          "decaying, so the outliers neither move the coefficients nor widen the "
                                          "bands for good. Before the break it is the benchmark.")
                                  .arg(breakLabel),
-                             base()};
+                             base(), QStringLiteral("break")};
         c.spec.volatilityBreak = volatilityBreak;
-        c.key = QStringLiteral("break");
         out.push_back(c);
     }
     return out;
